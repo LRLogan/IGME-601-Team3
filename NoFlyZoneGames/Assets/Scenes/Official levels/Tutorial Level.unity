@@ -6837,8 +6837,8 @@ Light:
   m_GameObject: {fileID: 1419333307}
   m_Enabled: 1
   serializedVersion: 12
-  m_Type: 0
-  m_Color: {r: 0.36320752, g: 1, b: 0.51720846, a: 1}
+  m_Type: 2
+  m_Color: {r: 0.9496855, g: 0.8678267, b: 0.5704085, a: 1}
   m_Intensity: 10.8
   m_Range: 9.3
   m_SpotAngle: 64.781944
