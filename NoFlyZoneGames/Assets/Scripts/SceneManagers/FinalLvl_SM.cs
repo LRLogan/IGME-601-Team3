@@ -1,7 +1,7 @@
 
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class FinalLvl_SM : MonoBehaviour
@@ -12,13 +12,10 @@ public class FinalLvl_SM : MonoBehaviour
 
     [Header("Wave Settings")]
     [SerializeField] private List<int> numMosquitos = new();
-    [SerializeField] private float timeBeforeFirstWave = 10f;
     [SerializeField] private float timeBetweenWaves = 10f;
     [SerializeField] private float spawnRetryInterval = 1f;
 
     [Header("UI")]
-    // [SerializeField] private TMP_Text waveText;
-    // [SerializeField] private TMP_Text countdownText;
     [SerializeField] private PlayerHUDController playerHUD;
     [SerializeField] private PauseMenuController pauseCanvas;
 
@@ -28,11 +25,11 @@ public class FinalLvl_SM : MonoBehaviour
         Active,
         Countdown,
         Finished,
-        Failed
+        Failed,
+        Preparation
     }
 
     private WaveState currentState;
-    private bool isInitialCountdown;
     private int currentWave;
     private int spawnedThisWave;
     private float countdown;
@@ -40,7 +37,6 @@ public class FinalLvl_SM : MonoBehaviour
 
     private void Start()
     {
-        // countdownText.gameObject.SetActive(false);
         playerHUD.ShowCountdown(false);
 
         if (numMosquitos.Count == 0)
@@ -49,9 +45,8 @@ public class FinalLvl_SM : MonoBehaviour
             return;
         }
 
-        // StartWave();
         playerHUD.SetWave(1, numMosquitos.Count);
-        StartCountdown(true);
+        StartPreparation();
     }
 
     private void Update()
@@ -68,6 +63,10 @@ public class FinalLvl_SM : MonoBehaviour
 
             case WaveState.Active:
                 CheckWaveCompletion();
+                break;
+
+            case WaveState.Preparation:
+                UpdatePreparation();
                 break;
 
             case WaveState.Countdown:
@@ -88,8 +87,6 @@ public class FinalLvl_SM : MonoBehaviour
         spawnedThisWave = 0;
         spawnRetryTimer = 0f;
 
-        // countdownText.gameObject.SetActive(false);
-        // waveText.text = $"Wave {currentWave + 1}";
         playerHUD.ShowCountdown(false);
         playerHUD.SetWave(currentWave + 1, numMosquitos.Count);
 
@@ -151,24 +148,16 @@ public class FinalLvl_SM : MonoBehaviour
             return;
         }
 
-        // StartCountdown();
-        StartCountdown(false);
+        StartCountdown();
     }
 
-    // private void StartCountdown()
-    private void StartCountdown(bool initial)
+    private void StartCountdown()
     {
         currentState = WaveState.Countdown;
-        isInitialCountdown = initial;
-        //countdown = timeBetweenWaves;
-        countdown = initial
-        ? timeBeforeFirstWave
-        : timeBetweenWaves;
+        countdown = timeBetweenWaves;
 
-        // countdownText.gameObject.SetActive(true);
-        playerHUD.SetCountdownLabel(
-            initial ? "FIRST WAVE IN" : "NEXT WAVE IN"
-        );
+        playerHUD.SetCountdownLabel("NEXT WAVE IN");
+        playerHUD.SetReadyMode(false);
         playerHUD.SetCountdown(countdown);
         playerHUD.ShowCountdown(true);
     }
@@ -180,26 +169,15 @@ public class FinalLvl_SM : MonoBehaviour
 
         UpdateCountdownDisplay();
 
-        // if (countdown <= 0f)
-        // {
-        //     currentWave++;
-        //     StartWave();
-        // }
         if (countdown <= 0f)
         {
-            if (!isInitialCountdown)
-            {
-                currentWave++;
-            }
-
+            currentWave++;
             StartWave();
         }
     }
 
     private void UpdateCountdownDisplay()
     {
-        // countdownText.text =
-        //     $"Next Wave: {Mathf.CeilToInt(countdown)}";
         playerHUD.SetCountdown(countdown);
     }
 
@@ -211,10 +189,28 @@ public class FinalLvl_SM : MonoBehaviour
 
         currentState = WaveState.Finished;
 
-        // countdownText.gameObject.SetActive(false);
-        // waveText.text = "All Waves Completed!";
-        // playerHUD.ShowCountdown(false);
         pauseCanvas.ShowWaveComplete();
+    }
+
+    private void StartPreparation()
+    {
+        currentState = WaveState.Preparation;
+
+        playerHUD.SetCountdownLabel("FIRST WAVE");
+        playerHUD.SetReadyMode(true);
+        playerHUD.ShowCountdown(true);
+    }
+
+    private void UpdatePreparation()
+    {
+        if (Time.timeScale == 0f)
+            return;
+
+        if (Keyboard.current != null &&
+            Keyboard.current.gKey.wasPressedThisFrame)
+        {
+            StartWave();
+        }
     }
 
     public void FailLevel()
