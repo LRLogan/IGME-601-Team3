@@ -640,7 +640,6 @@ MonoBehaviour:
   - {fileID: 1905698578}
   mosquitoManager: {fileID: 308368004}
   numMosquitos: 0100000001000000
-  timeBeforeFirstWave: 10
   timeBetweenWaves: 5
   spawnRetryInterval: 1
   playerHUD: {fileID: 212767543}
@@ -704,38 +703,6 @@ PrefabInstance:
     - target: {fileID: 601419657374370973, guid: 9362e8953fc15044b8880492e5787c85, type: 3}
       propertyPath: m_Name
       value: PlayerHUD
-      objectReference: {fileID: 0}
-    - target: {fileID: 848547146703837297, guid: 9362e8953fc15044b8880492e5787c85, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 848547146703837297, guid: 9362e8953fc15044b8880492e5787c85, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 848547146703837297, guid: 9362e8953fc15044b8880492e5787c85, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 848547146703837297, guid: 9362e8953fc15044b8880492e5787c85, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1763111127263353586, guid: 9362e8953fc15044b8880492e5787c85, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1763111127263353586, guid: 9362e8953fc15044b8880492e5787c85, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1763111127263353586, guid: 9362e8953fc15044b8880492e5787c85, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1763111127263353586, guid: 9362e8953fc15044b8880492e5787c85, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7082548025577005047, guid: 9362e8953fc15044b8880492e5787c85, type: 3}
       propertyPath: m_Pivot.x
@@ -818,6 +785,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8323685216168356349, guid: 9362e8953fc15044b8880492e5787c85, type: 3}
+      propertyPath: readyPrompt
+      value: 
+      objectReference: {fileID: 212767544}
+    - target: {fileID: 8323685216168356349, guid: 9362e8953fc15044b8880492e5787c85, type: 3}
       propertyPath: playerInteraction
       value: 
       objectReference: {fileID: 181303297}
@@ -842,6 +813,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 308cc03036a1ba946b59d77da84d798c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHUDController
+--- !u!1 &212767544 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8779424338469956717, guid: 9362e8953fc15044b8880492e5787c85, type: 3}
+  m_PrefabInstance: {fileID: 212767541}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &217588801
 GameObject:
   m_ObjectHideFlags: 0

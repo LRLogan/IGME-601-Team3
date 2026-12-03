@@ -14,6 +14,7 @@ public class PlayerHUDController : MonoBehaviour
     [SerializeField] private GameObject countdownGroup;
     [SerializeField] private TMP_Text countdownLabel;
     [SerializeField] private TMP_Text countdownText;
+    [SerializeField] private GameObject readyPrompt;
 
     [Header("Interaction Prompt")]
     [SerializeField] private GameObject interactionPrompt;
@@ -25,10 +26,8 @@ public class PlayerHUDController : MonoBehaviour
     private void Start()
     {
         if (playerInteraction == null)
-        {
             playerInteraction =
                 FindFirstObjectByType<PlayerInteraction>();
-        }
 
         UpdateInteractionPrompt();
     }
@@ -70,6 +69,15 @@ public class PlayerHUDController : MonoBehaviour
         if (countdownLabel == null) return;
 
         countdownLabel.text = label;
+    }
+
+    public void SetReadyMode(bool ready)
+    {
+        if (countdownText != null)
+            countdownText.gameObject.SetActive(!ready);
+
+        if (readyPrompt != null)
+            readyPrompt.SetActive(ready);
     }
 
     // Update strike icons.
