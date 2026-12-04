@@ -183,7 +183,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c59ea600bc7602a46acdc945dc5c95c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Fan
-  strength: 5
+  strength: 100
   audioFeedback: {fileID: 3819192414564181039}
 --- !u!65 &7822530153054592203
 BoxCollider:
@@ -204,8 +204,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.5180662, y: 0.4129546, z: 2.2104266}
-  m_Center: {x: -0.015209069, y: 0.67056555, z: 1.194294}
+  m_Size: {x: 0.5180662, y: 0.8623367, z: 3.2426486}
+  m_Center: {x: -0.015209068, y: 0.5160383, z: 1.7104003}
 --- !u!114 &3819192414564181039
 MonoBehaviour:
   m_ObjectHideFlags: 0
